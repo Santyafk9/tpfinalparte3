@@ -1,0 +1,752 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;700&display=swap');
+
+:root {
+    --carbon: #14100c;
+    --carbon-2: #080605;
+    --tarjeta: #1e1512;
+    --rojo: #a02828;
+    --rojo-claro: #b03030;
+    --rojo-oscuro: #6e1a1a;
+    --dorado: #c9a227;
+    --dorado-claro: #e0b84a;
+    --dorado-borde: #8a6d1f;
+    --papel: #e8dcc0;
+    --papel-suave: #b8a888;
+    --fuente-titulo: 'Cinzel', serif;
+    --fuente-texto: 'EB Garamond', serif;
+    --fuente-mono: 'JetBrains Mono', monospace;
+    --sd-bg: rgba(20, 16, 12, 0.95);
+    --sd-color: #c9a227;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+body {
+    font-family: var(--fuente-texto);
+    font-size: 1.15rem;
+    line-height: 1.7;
+    color: var(--papel);
+    background-color: var(--carbon);
+}
+
+
+h1,
+h2,
+h3,
+p,
+span,
+li,
+figure,
+img,
+.marca {
+    cursor: inherit;
+}
+
+.bg-carbon {
+    background-color: var(--carbon-2) !important;
+}
+
+.border-dorado {
+    border-color: var(--dorado-borde) !important;
+}
+
+.marca {
+    font-family: var(--fuente-titulo);
+    font-weight: 900;
+    font-size: 1.15rem;
+    color: var(--dorado) !important;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    white-space: normal;
+    line-height: 1.2;
+    display: inline-flex;
+    align-items: center;
+    transition: color 0.3s ease, text-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.marca:hover {
+    color: var(--dorado-claro) !important;
+    transform: scale(1.06);
+    text-shadow: 0 0 18px rgba(224, 184, 74, 0.9), 0 0 40px rgba(201, 162, 39, 0.6);
+}
+
+.icono-marca {
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.marca:hover .icono-marca {
+    transform: scale(1.15) rotate(-5deg);
+    filter: drop-shadow(0 0 8px rgba(224, 184, 74, 0.8));
+}
+
+.icono-titulo {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    vertical-align: middle;
+    transition: transform 0.3s ease;
+}
+
+.tarjeta:hover .icono-titulo {
+    transform: scale(1.15);
+}
+
+.navbar {
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
+}
+
+.navbar-nav .nav-link {
+    position: relative;
+    color: var(--papel-suave) !important;
+    font-family: var(--fuente-titulo);
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    margin: 0 6px;
+    padding: 0.5rem 0.8rem;
+    transition: color 0.3s ease;
+}
+
+.navbar-nav .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0.8rem;
+    right: 0.8rem;
+    bottom: 0.2rem;
+    height: 2px;
+    background: var(--dorado);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+}
+
+.navbar-nav .nav-link:hover {
+    color: #d65a5a !important;
+}
+
+.navbar-nav .nav-link:hover::after {
+    transform: scaleX(1);
+}
+
+.hero {
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(180deg, var(--rojo-claro) 0%, var(--rojo) 55%, var(--rojo-oscuro) 100%);
+    border-bottom: 4px solid #000000;
+    box-shadow: inset 0 -30px 60px rgba(0, 0, 0, 0.4);
+    padding: 130px 0 60px 0;
+}
+
+.hero-interior {
+    max-width: 900px;
+}
+
+.titulo-cartel {
+    font-family: var(--fuente-titulo);
+    font-weight: 900;
+    font-size: 3.4rem;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    line-height: 1.15;
+    text-shadow:
+        3px 0 0 #000000,
+        -3px 0 0 #000000,
+        0 3px 0 #000000,
+        0 -3px 0 #000000,
+        2px 2px 0 #000000,
+        -2px 2px 0 #000000,
+        2px -2px 0 #000000,
+        -2px -2px 0 #000000,
+        5px 5px 0 rgba(0, 0, 0, 0.45);
+    transition: transform 0.3s ease, text-shadow 0.3s ease;
+}
+
+.titulo-cartel:hover {
+    transform: scale(1.04) rotate(-1deg);
+    text-shadow:
+        3px 0 0 #000000,
+        -3px 0 0 #000000,
+        0 3px 0 #000000,
+        0 -3px 0 #000000,
+        2px 2px 0 #000000,
+        -2px 2px 0 #000000,
+        2px -2px 0 #000000,
+        -2px -2px 0 #000000,
+        5px 5px 0 rgba(0, 0, 0, 0.45),
+        0 0 30px rgba(224, 184, 74, 0.7);
+}
+
+.bajada {
+    color: #f5e9d0;
+    font-size: 1.4rem;
+    font-style: italic;
+    text-shadow: 1px 1px 0 #000000, 2px 2px 4px rgba(0, 0, 0, 0.6);
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.bajada:hover {
+    color: #ffffff;
+    text-shadow: 1px 1px 0 #000000, 0 0 12px rgba(224, 184, 74, 0.8);
+}
+
+.seccion {
+    margin-top: 4rem;
+    margin-bottom: 4rem;
+    scroll-margin-top: 100px;
+}
+
+section:target {
+    background-color: rgba(160, 40, 40, 0.06);
+    border-radius: 12px;
+}
+
+.subtitulo {
+    font-family: var(--fuente-titulo);
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--dorado);
+    letter-spacing: 1px;
+    border-bottom: 2px solid var(--dorado-borde);
+    display: inline-block;
+    padding-bottom: 0.4rem;
+    transition: color 0.3s ease, text-shadow 0.3s ease, transform 0.3s ease, letter-spacing 0.3s ease;
+}
+
+.subtitulo:hover {
+    color: var(--dorado-claro);
+    text-shadow: 0 0 18px rgba(224, 184, 74, 0.8);
+    transform: translateX(8px);
+    letter-spacing: 3px;
+}
+
+section:target .subtitulo {
+    color: var(--dorado-claro);
+    text-shadow: 0 0 14px rgba(201, 162, 39, 0.6);
+}
+
+.subtitulo i {
+    color: var(--rojo-claro);
+    transition: transform 0.3s ease;
+}
+
+.subtitulo:hover i {
+    transform: rotate(-15deg) scale(1.2);
+}
+
+/* Subtítulo de la aventura en rojo, conservando su interacción */
+.panel-juego .subtitulo,
+#aventura:target .panel-juego .subtitulo {
+    color: #d65a5a;
+}
+
+.panel-juego .subtitulo:hover,
+#aventura:target .panel-juego .subtitulo:hover {
+    color: #f08080;
+}
+
+.titulo-tarjeta {
+    font-family: var(--fuente-titulo);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--papel);
+}
+
+.tarjeta {
+    background-color: var(--tarjeta);
+    border: 1px solid #3a2418;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.3s ease;
+}
+
+.tarjeta:hover {
+    border-color: var(--dorado-borde);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.6);
+}
+
+/* Solo las tarjetas de Historia se levantan */
+#historia .tarjeta:hover {
+    transform: translateY(-4px);
+}
+
+.panel-juego {
+    background-color: #1a100c;
+    border-color: var(--rojo-claro) !important;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+    transition: box-shadow 0.2s ease, border-color 0.3s ease;
+}
+
+.panel-juego:hover {
+    border-color: var(--dorado-claro) !important;
+    box-shadow: 0 0 18px rgba(224, 184, 74, 0.45), 0 14px 44px rgba(0, 0, 0, 0.7);
+}
+
+.misterio {
+    color: var(--papel);
+    font-style: italic;
+}
+
+.finales {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.final {
+    position: relative;
+    font-family: var(--fuente-titulo);
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--dorado-claro);
+    border: 1px dashed var(--dorado-borde);
+    border-radius: 6px;
+    padding: 4px 12px;
+    transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.final:hover {
+    background-color: rgba(201, 162, 39, 0.15);
+    transform: translateY(-2px);
+}
+
+.final::after {
+    content: attr(data-info);
+    position: absolute;
+    bottom: 130%;
+    left: 50%;
+    transform: translateX(-50%) translateY(4px);
+    width: 260px;
+    background-color: #000000;
+    color: var(--papel);
+    border: 1px solid var(--dorado);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-family: var(--fuente-texto);
+    font-size: 0.9rem;
+    font-weight: 400;
+    font-style: italic;
+    white-space: normal;
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    z-index: 500;
+}
+
+/* Bordes de los carteles informativos de cada final */
+.final--neutro::after {
+    border-color: #000000;
+    box-shadow: 0 0 0 1px #777777;
+}
+
+.final--bueno::after {
+    border-color: var(--dorado);
+}
+
+.final--malo::after {
+    border-color: var(--rojo-claro);
+}
+
+.final:hover::after {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+.icono-grande {
+    font-size: 2.4rem;
+    color: var(--dorado);
+    text-shadow: 0 0 10px rgba(201, 162, 39, 0.4);
+}
+
+.texto-suave {
+    color: var(--papel-suave);
+}
+
+.rol {
+    color: var(--dorado-claro);
+    font-family: var(--fuente-titulo);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.personajes {
+    border-top: 1px solid #3a2418;
+    padding-top: 1.5rem;
+    margin-top: 1rem;
+}
+
+/* Título e ícono de Personajes Clave */
+.personajes .titulo-tarjeta {
+    display: inline-block;
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.personajes .titulo-tarjeta i {
+    color: #d65a5a;
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.personajes .titulo-tarjeta:hover {
+    color: var(--dorado-claro);
+    text-shadow: 0 0 12px rgba(224, 184, 74, 0.6);
+}
+
+.personajes .titulo-tarjeta:hover i {
+    transform: scale(1.15);
+}
+
+.acordeon {
+    border-bottom: 1px solid #3a2418;
+}
+
+.acordeon:last-child {
+    border-bottom: none;
+}
+
+.acordeon summary {
+    font-family: var(--fuente-titulo);
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--dorado-claro);
+    padding: 0.7rem 0;
+    list-style: none;
+    transition: color 0.2s ease, padding-left 0.2s ease;
+}
+
+.acordeon summary::-webkit-details-marker {
+    display: none;
+}
+
+.acordeon summary i {
+    float: right;
+    transition: transform 0.3s ease;
+}
+
+.acordeon summary:hover {
+    color: #ffffff;
+    padding-left: 8px;
+}
+
+.acordeon[open] summary i {
+    transform: rotate(180deg);
+}
+
+.personaje-cuerpo {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1rem 0;
+}
+
+/* Interacción suave en la descripción de cada personaje */
+.personaje-cuerpo p {
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.personaje-cuerpo p:hover {
+    color: #ffffff;
+    text-shadow: 0 0 10px rgba(224, 184, 74, 0.4);
+}
+
+.img-personaje {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 2px solid var(--dorado-borde);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.7);
+    flex-shrink: 0;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Interacción suave para las imágenes de los personajes */
+.img-personaje:hover {
+    transform: scale(1.03);
+    border-color: var(--dorado-claro);
+    box-shadow: 0 0 12px rgba(224, 184, 74, 0.45);
+}
+
+.galeria {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.2rem;
+}
+
+.miniatura {
+    margin: 0;
+    border: 3px solid var(--dorado-borde);
+    border-radius: 10px;
+    overflow: hidden;
+    background: transparent;
+    display: block;
+    width: 220px;
+    height: 124px;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.miniatura img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: filter 0.2s ease;
+}
+
+.miniatura:hover {
+    transform: scale(1.06);
+    border-color: #ffe17a;
+    box-shadow: 0 0 12px #e0b84a, 0 0 28px rgba(224, 184, 74, 0.9);
+}
+
+.miniatura:hover img {
+    filter: brightness(1.15);
+}
+
+.btn-rojo {
+    font-family: var(--fuente-titulo);
+    font-weight: 700;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #ffffff;
+    background: linear-gradient(180deg, var(--rojo-claro) 0%, var(--rojo-oscuro) 100%);
+    border: 3px solid #000000;
+    outline: 2px solid var(--dorado);
+    border-radius: 6px;
+    box-shadow: 0 6px 0 #3a0d0d, 0 10px 25px rgba(0, 0, 0, 0.6);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.3s ease;
+}
+
+.btn-rojo:hover,
+.btn-rojo:focus-visible {
+    color: #ffffff;
+    background: linear-gradient(180deg, #c23a3a 0%, var(--rojo) 100%);
+    transform: translateY(2px);
+    box-shadow: 0 4px 0 #3a0d0d, 0 6px 14px rgba(0, 0, 0, 0.5);
+}
+
+.btn-rojo:active {
+    transform: translateY(6px) scale(0.98);
+    box-shadow: 0 0 0 #3a0d0d, inset 0 4px 10px rgba(0, 0, 0, 0.6);
+}
+
+.btn-rojo:focus-visible {
+    outline: 3px solid var(--dorado-claro);
+    outline-offset: 3px;
+}
+
+footer {
+    margin: 0;
+    padding: 2.5rem 1rem;
+    text-align: center;
+    background: linear-gradient(180deg, var(--rojo-claro) 0%, var(--rojo) 55%, var(--rojo-oscuro) 100%);
+    border-top: 4px solid #000000;
+    box-shadow: inset 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.footer-texto {
+    font-family: var(--fuente-titulo);
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+    color: #ffffff;
+    margin: 0.4rem 0;
+    display: block;
+    text-shadow:
+        2px 0 0 #000000,
+        -2px 0 0 #000000,
+        0 2px 0 #000000,
+        0 -2px 0 #000000,
+        1px 1px 0 #000000,
+        -1px 1px 0 #000000,
+        1px -1px 0 #000000,
+        -1px -1px 0 #000000,
+        2px 2px 0 rgba(0, 0, 0, 0.5);
+    transition: transform 0.25s ease, text-shadow 0.25s ease, color 0.25s ease;
+    cursor: default;
+}
+
+.footer-texto:hover {
+    color: #ffffff;
+    transform: translateY(-5px);
+    text-shadow:
+        2px 0 0 #000000,
+        -2px 0 0 #000000,
+        0 2px 0 #000000,
+        0 -2px 0 #000000,
+        1px 1px 0 #000000,
+        -1px 1px 0 #000000,
+        1px -1px 0 #000000,
+        -1px -1px 0 #000000,
+        0 0 16px rgba(224, 184, 74, 0.9),
+        0 0 30px rgba(201, 162, 39, 0.7);
+}
+
+@media screen and (max-width: 768px) {
+    body {
+        font-size: 1.05rem;
+    }
+
+    .marca {
+        font-size: 1rem;
+        letter-spacing: 1px;
+    }
+
+    .icono-marca {
+        width: 44px;
+        height: 44px;
+    }
+
+    .titulo-cartel {
+        font-size: 2rem;
+        letter-spacing: 2px;
+    }
+
+    .bajada {
+        font-size: 1.1rem;
+    }
+
+    .subtitulo {
+        font-size: 1.4rem;
+    }
+
+    .subtitulo:hover {
+        transform: translateX(4px);
+        letter-spacing: 2px;
+    }
+
+    .hero {
+        min-height: 55vh;
+        padding-top: 110px;
+    }
+
+    .final::after {
+        width: 200px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .titulo-cartel {
+        font-size: 1.5rem;
+    }
+
+    .btn-rojo {
+        width: 100%;
+    }
+
+    .galeria {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .personaje-cuerpo {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.8rem;
+    }
+
+    .img-personaje {
+        width: 120px;
+        height: 120px;
+    }
+}
+
+/* Enlaces para los PDF */
+.enlace-diagrama {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    max-width: 100%;
+    padding: 0.5rem 0.85rem;
+    border: 1px solid;
+    border-radius: 0.35rem;
+    background-color: transparent;
+    font-size: 1rem;
+    font-weight: 500;
+    text-align: center;
+    text-decoration: none;
+    transition: color 0.2s ease, border-color 0.2s ease,
+        background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.enlace-diagrama--inicial {
+    color: #e5ded2;
+    border-color: rgba(189, 119, 119, 0.6);
+}
+
+.enlace-diagrama--inicial:hover {
+    color: #ffffff;
+    border-color: #d18a8a;
+    background-color: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 0 12px rgba(160, 40, 40, 0.35);
+}
+
+.enlace-diagrama--pdf {
+    color: #e5ded2;
+    border-color: rgba(229, 222, 210, 0.45);
+}
+
+.enlace-diagrama--pdf:hover {
+    color: #ffffff;
+    border-color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.3);
+}
+
+/* Enlace del cuento: borde rojo y fondo negro */
+.enlace-cuento {
+    padding: 0.7rem 1rem;
+    border-color: var(--rojo-claro);
+    background-color: #000000;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.enlace-cuento:hover {
+    color: #ffffff;
+    border-color: #d65a5a;
+    background-color: #000000;
+    box-shadow: 0 0 18px rgba(160, 40, 40, 0.45);
+}
+
+.enlace-diagrama:focus-visible {
+    outline: 2px solid var(--dorado);
+    outline-offset: 3px;
+}
+
+/* Interacción suave en los títulos de Procesos */
+#produccion .titulo-tarjeta {
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+#produccion .titulo-tarjeta:hover {
+    color: #ffffff;
+    text-shadow: 0 0 10px rgba(232, 220, 192, 0.5);
+}
